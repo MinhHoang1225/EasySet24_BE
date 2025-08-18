@@ -242,10 +242,13 @@ const getRateModel = async (month, year, limit, offset) => {
         WHERE EXTRACT(MONTH FROM bd.check_in_date) = $1
           AND EXTRACT(YEAR FROM bd.check_in_date) = $2
       ) AS number_of_booking,
-      SUM(b.total_price) FILTER (
-        WHERE EXTRACT(MONTH FROM bd.check_in_date) = $1
-          AND EXTRACT(YEAR FROM bd.check_in_date) = $2
+
+      SUM(
+        (rt.price + rl.price)
+        * GREATEST(1, (bd.check_out_date - bd.check_in_date))
+        * (1 - COALESCE(d.discount_rate, 0))
       ) AS total_revenue
+      
     FROM rooms r
     LEFT JOIN deals d ON r.deal_id = d.deal_id
     JOIN room_types rt ON r.room_type_id = rt.room_type_id
@@ -254,7 +257,7 @@ const getRateModel = async (month, year, limit, offset) => {
     JOIN bookings b ON b.booking_id = bd.booking_id
     WHERE EXTRACT(MONTH FROM bd.check_in_date) = $1
       AND EXTRACT(YEAR FROM bd.check_in_date) = $2
-    GROUP BY r.room_id, r.name, rt.name, rl.name, rt.price, rl.price, d.deal_name
+    GROUP BY r.room_id, r.name, rt.name, rl.name, rt.price, rl.price, d.deal_name, d.discount_rate
     ORDER BY number_of_booking DESC
     LIMIT $3 OFFSET $4;
   `;
@@ -312,6 +315,32 @@ const totalRoomModel = async (month, year) => {
   return parseInt(result.rows[0].total);
 };
 
+const getRateDetailModel = async (room_id, month, year) => {
+  const query = `
+    SELECT
+    r.name as room_number,
+      b.booking_id AS booking_id,
+      d.deal_name AS deal_name,
+      bd.check_in_date || ' - ' || bd.check_out_date AS date_of_stay,
+       GREATEST(1, (bd.check_out_date - bd.check_in_date)) AS number_of_days,
+      (
+        (rt.price + rl.price) * 
+GREATEST(1, (bd.check_out_date - bd.check_in_date))
+        * (1 - COALESCE(d.discount_rate, 0))
+      ) AS price
+    FROM rooms r
+    LEFT JOIN deals d ON r.deal_id = d.deal_id
+    JOIN room_types rt ON r.room_type_id = rt.room_type_id
+    JOIN room_levels rl ON r.room_level_id = rl.room_level_id
+    LEFT JOIN booking_details bd ON bd.room_id = r.room_id
+    LEFT JOIN bookings b ON b.booking_id = bd.booking_id
+    WHERE r.room_id = $1
+      AND EXTRACT(MONTH FROM bd.check_in_date) = $2
+      AND EXTRACT(YEAR FROM bd.check_in_date) = $3;
+    `;
+    const result = await pool.query(query, [room_id,month, year]);
+  return result.rows;
+};
 module.exports = {
   getUserListModel,
   countUsersModel,
@@ -331,4 +360,5 @@ module.exports = {
   totalRoomModel,
   countCheckinGuestsModel,
   countCheckoutGuestsModel,
+  getRateDetailModel
 };
