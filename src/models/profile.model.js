@@ -19,7 +19,8 @@ const getFavoriteRoomModel = async (user_id, limit, offset ) => {
       rt.name AS room_type,
       rl.name AS room_level,
       r.description as room_description,
-      CONCAT('http://localhost:8000', MIN(ri.image_url)) AS image_url
+      CONCAT(MIN(ri.image_url)) AS image_url
+      
     FROM favorite_rooms fr
     JOIN rooms r ON fr.room_id = r.room_id
     JOIN room_types rt ON r.room_type_id = rt.room_type_id
