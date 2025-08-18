@@ -121,7 +121,7 @@ const getRateService = async (page = 1, perPage = 10, month, year) => {
     }
   const [rate, totalItems, best_seller_room, total_nenevue] = await Promise.all([
     getRateRepo(perPage, offset, month, year),
-    totalRoomRepo(),
+    totalRoomRepo(month, year),
     getBestSellerRoomRepo(month, year),
     getTotalRevenueRepo(month, year)
   ]);

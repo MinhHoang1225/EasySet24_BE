@@ -234,6 +234,7 @@ const getRateModel = async (month, year, limit, offset) => {
     SELECT
       r.room_id,
       r.name AS room_number,
+      d.deal_name AS deal_name,
       rt.name AS room_type,
       rl.name AS room_level,
       (rt.price + rl.price) AS original_price,
@@ -245,15 +246,17 @@ const getRateModel = async (month, year, limit, offset) => {
         WHERE EXTRACT(MONTH FROM bd.check_in_date) = $1
           AND EXTRACT(YEAR FROM bd.check_in_date) = $2
       ) AS total_revenue
-  FROM rooms r
-  JOIN room_types rt ON r.room_type_id = rt.room_type_id
-  JOIN room_levels rl ON r.room_level_id = rl.room_level_id
-  LEFT JOIN booking_details bd ON bd.room_id = r.room_id
-  LEFT JOIN bookings b ON b.booking_id = bd.booking_id
-  GROUP BY r.room_id, r.name, rt.name, rl.name, rt.price, rl.price
-  ORDER BY number_of_booking DESC
-  LIMIT $3 OFFSET $4;
-
+    FROM rooms r
+    LEFT JOIN deals d ON r.deal_id = d.deal_id
+    JOIN room_types rt ON r.room_type_id = rt.room_type_id
+    JOIN room_levels rl ON r.room_level_id = rl.room_level_id
+    JOIN booking_details bd ON bd.room_id = r.room_id
+    JOIN bookings b ON b.booking_id = bd.booking_id
+    WHERE EXTRACT(MONTH FROM bd.check_in_date) = $1
+      AND EXTRACT(YEAR FROM bd.check_in_date) = $2
+    GROUP BY r.room_id, r.name, rt.name, rl.name, rt.price, rl.price, d.deal_name
+    ORDER BY number_of_booking DESC
+    LIMIT $3 OFFSET $4;
   `;
   const result = await pool.query(query, [limit, offset, month, year]);
   return result.rows;
@@ -297,15 +300,18 @@ const getTotalRevenueModel = async (month, year) => {
   return result.rows[0].total_revenue;
 };
 
-const totalRoomModel = async () => {
+const totalRoomModel = async (month, year) => {
   const query = `
     SELECT COUNT(DISTINCT r.room_id) AS total
     FROM rooms r
     LEFT JOIN booking_details bd ON bd.room_id = r.room_id
+    WHERE EXTRACT(MONTH FROM bd.check_in_date) = $1
+      AND EXTRACT(YEAR FROM bd.check_in_date) = $2
   `;
-  const result = await pool.query(query);
+  const result = await pool.query(query, [month, year]);
   return parseInt(result.rows[0].total);
 };
+
 module.exports = {
   getUserListModel,
   countUsersModel,
