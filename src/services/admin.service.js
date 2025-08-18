@@ -13,6 +13,7 @@ getRateRepo,
 getTotalRevenueRepo,
 getBestSellerRoomRepo,
 totalRoomRepo,
+getRateDetailRepo
 } = require('../repositories/admin.repository');
 
 const { mapUserBookings } = require('../utils/mapUserBookings');
@@ -142,7 +143,12 @@ const getRateService = async (page = 1, perPage = 10, month, year) => {
   };
 };
 
-
+const getRateDetailService = async (room_id, month, year) => {
+  if (!room_id || !month || !year) {
+    throw new Error('Room ID, month, and year are required');
+  }
+  return await getRateDetailRepo(room_id, month, year);
+}
 
 module.exports = {
   getUserListService,
@@ -156,4 +162,5 @@ module.exports = {
   getGuestListService,
   updateUserStatusService,
   getRateService,
+  getRateDetailService
 };

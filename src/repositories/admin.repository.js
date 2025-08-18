@@ -15,7 +15,8 @@ const {getUserListModel,
     getRateModel,
     getTotalRevenueModel,
 getBestSellerRoomModel,
-totalRoomModel
+totalRoomModel,
+getRateDetailModel
 } = require('../models/admin.model');
 
 const getUserListRepo = async (limit, offset) => {
@@ -83,6 +84,10 @@ const getBestSellerRoomRepo = async (month, year) => {
 const totalRoomRepo = async (month, year) => {
     return await totalRoomModel(month, year);
 }
+
+const getRateDetailRepo = async (room_id, month, year) => {
+    return await getRateDetailModel(room_id, month, year);
+}
 module.exports = {
     getUserListRepo,
     getCheckinGuestsRepo,
@@ -98,5 +103,6 @@ module.exports = {
     getRateRepo,
     getTotalRevenueRepo,
     getBestSellerRoomRepo,
-    totalRoomRepo
+    totalRoomRepo,
+    getRateDetailRepo
 }

@@ -10,6 +10,7 @@ const {
   getGuestListService,
   updateUserStatusService,
   getRateService,
+  getRateDetailService
 } = require("../services/admin.service");
 const { success, sendError } = require("../utils/response");
 
@@ -194,6 +195,23 @@ const getRateController = async (req, res) => {
     return sendError(res, 500, "Failed to fetch rate data");
   }
 };
+
+const getRateDetailController = async (req, res) => {
+  const { room_id } = req.params;
+   const { month, year } = req.query;
+
+  if (!room_id || !month || !year) {
+    return sendError(res, 400, "Room ID, month, and year are required");
+  }
+
+  try {
+    const rateDetail = await getRateDetailService(room_id,month,year);
+    return success(res, rateDetail, "Get rate detail successfully");
+  } catch (error) {
+    console.error("Error fetching rate detail:", error);
+    return sendError(res, 500, "Failed to fetch rate detail");
+  }
+};
 module.exports = {
   getUserListController,
   getCheckinGuestsController,
@@ -206,4 +224,5 @@ module.exports = {
   getGuestListController,
   updateUserStatusController,
   getRateController,
+  getRateDetailController
 };
