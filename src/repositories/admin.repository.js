@@ -80,8 +80,8 @@ const getTotalRevenueRepo = async (month, year) => {
 const getBestSellerRoomRepo = async (month, year) => {
     return await getBestSellerRoomModel(month, year)
 }
-const totalRoomRepo = async () => {
-    return await totalRoomModel();
+const totalRoomRepo = async (month, year) => {
+    return await totalRoomModel(month, year);
 }
 module.exports = {
     getUserListRepo,

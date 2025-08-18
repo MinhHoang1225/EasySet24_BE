@@ -90,19 +90,19 @@ const getTop5MostBookedRoomsController = async (req, res) => {
   try {
     const { month, year } = req.query;
 
-    const currentYear = new Date().getFullYear();
+    // const currentYear = new Date().getFullYear();
 
     if (!month || !year) {
       return sendError(res, 400, "Month and year are required");
     }
 
-    if (Number(year) > currentYear) {
-      return sendError(
-        res,
-        400,
-        `Cannot select future year beyond ${currentYear}`
-      );
-    }
+    // if (Number(year) > currentYear) {
+    //   return sendError(
+    //     res,
+    //     400,
+    //     `Cannot select future year beyond ${currentYear}`
+    //   );
+    // }
 
     const rooms = await getTop5MostBookedRoomsService(
       Number(month),
@@ -163,19 +163,19 @@ const updateUserStatusController = async (req, res) => {
 const getRateController = async (req, res) => {
   try {
     const { month, year } = req.query;
-    const currentYear = new Date().getFullYear();
+    // const currentYear = new Date().getFullYear();
 
     if (!month || !year) {
       return sendError(res, 400, "Month and year are required");
     }
 
-    if (Number(year) > currentYear) {
-      return sendError(
-        res,
-        400,
-        `Cannot select future year beyond ${currentYear}`
-      );
-    }
+    // if (Number(year) > currentYear) {
+    //   return sendError(
+    //     res,
+    //     400,
+    //     `Cannot select future year beyond ${currentYear}`
+    //   );
+    // }
     const page = parseInt(req.query.page) || 1;
     const perPage = parseInt(req.query.perPage) || 10;
     const data = await getRateService(
