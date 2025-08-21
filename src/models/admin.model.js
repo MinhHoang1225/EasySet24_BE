@@ -150,7 +150,7 @@ const getFeedbackModel = async () => {
         f.rating,
         f.comment
       FROM feedbacks f
-      JOIN booking_details bd ON f.booking_details_id = bd.booking_detail_id
+      JOIN booking_details bd ON f.booking_detail_id = bd.booking_detail_id
       JOIN bookings b ON bd.booking_id = b.booking_id
       JOIN users u ON b.user_id = u.user_id
       JOIN rooms r ON bd.room_id = r.room_id
