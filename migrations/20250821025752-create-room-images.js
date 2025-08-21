@@ -25,7 +25,7 @@ module.exports = {
       uploaded_date: {
         type: Sequelize.DATE || Sequelize.NOW, // Default to current date if not provided
         defaultValue: Sequelize.NOW,
-        allowNull: false,
+        allowNull: true,
       },
     });
   },

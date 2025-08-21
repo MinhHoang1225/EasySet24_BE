@@ -27,6 +27,7 @@ module.exports = {
         type: 'deal_status_enum',
         defaultValue: 'Ongoing', // Assuming 'Ongoing' is a valid status in the enum
       },
+      
     });
   },
 

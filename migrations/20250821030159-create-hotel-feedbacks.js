@@ -28,7 +28,7 @@ module.exports = {
       },
       submitted_at: {
         type: Sequelize.DATE,
-        allowNull: false,
+        allowNull: true,
         defaultValue: Sequelize.NOW,
       },
     });
