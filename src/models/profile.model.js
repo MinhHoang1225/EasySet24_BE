@@ -87,13 +87,13 @@ const getUserAndRoomModel = async (booking_detail_id) => {
   return result.rows[0];
 };
 
-const createRoomFeedbackModel = async (booking_details_id, rating, comment) => {
+const createRoomFeedbackModel = async (booking_detail_id, rating, comment) => {
   const query = `
-    INSERT INTO feedbacks (booking_details_id, rating, comment)
+    INSERT INTO feedbacks (booking_detail_id, rating, comment)
     VALUES ($1, $2, $3)
     RETURNING *
   `;
-  const result = await pool.query(query, [booking_details_id, rating, comment]);
+  const result = await pool.query(query, [booking_detail_id, rating, comment]);
   return result.rowCount > 0;
 };
 

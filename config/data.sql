@@ -234,7 +234,7 @@
   (9, 5500000000000004, 'Sara Kim', 0.00, 'MasterCard', '2027-04-01', '2025-07-23'),
   (10, 340000000000009, 'Tom Wilson', 400.00, 'American Express', '2026-09-09', '2025-07-16');
 
-  INSERT INTO feedbacks (booking_details_id, rating, comment, created_at) VALUES
+  INSERT INTO feedbacks (booking_detail_id, rating, comment, created_at) VALUES
   (1, 5, 'Phòng sạch sẽ, dịch vụ tốt!', '2025-07-24'),
   (2, 4, 'Nhân viên thân thiện, hơi ồn.', '2025-07-21'),
   (3, 2, 'Hủy đặt nhưng vẫn bị tính phí.', '2025-07-17'),
