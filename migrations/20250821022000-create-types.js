@@ -10,7 +10,7 @@ module.exports = {
       CREATE TYPE room_status_enum AS ENUM ('available', 'booked', 'occupied');
       CREATE TYPE booking_status_enum AS ENUM ('booked', 'checked_in', 'checked_out', 'cancelled');
       CREATE TYPE payment_method_enum AS ENUM ('Visa', 'MasterCard', 'AmericanExpress', 'PayPal');
-      CREATE TYPE deal_status_enum AS ENUM ('Ongoing', 'Finished');
+      CREATE TYPE deal_status_enum AS ENUM ('New','Ongoing', 'Finished');
       CREATE TYPE room_level_name_enum AS ENUM ('Vip', 'Luxury', 'Standard');
       CREATE TYPE user_status_enum AS ENUM ('active', 'blocked');
     `);
