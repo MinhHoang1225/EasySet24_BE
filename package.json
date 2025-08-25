@@ -11,14 +11,32 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@upstash/redis": "^1.35.1",
+    "axios": "^1.11.0",
     "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.2",
     "cors": "^2.8.5",
-    "dotenv": "^16.5.0",
+    "dayjs": "^1.11.13",
+    "dotenv": "^16.6.1",
     "express": "^5.1.0",
+    "express-validator": "^7.2.1",
+    "ioredis": "^5.6.1",
+    "joi": "^17.13.3",
     "jsonwebtoken": "^9.0.2",
-    "pg": "^8.16.2"
+    "lodash": "^4.17.21",
+    "multer": "^2.0.1",
+    "mysql2": "^3.14.3",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^7.0.5",
+    "pg": "^8.16.3",
+    "pg-hstore": "^2.3.4",
+    "redis": "^5.8.0",
+    "sequelize": "^6.37.7"
   },
   "devDependencies": {
-    "nodemon": "^3.1.10"
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/lodash": "^4.17.20",
+    "nodemon": "^3.1.10",
+    "sequelize-cli": "^6.6.3"
   }
 }
