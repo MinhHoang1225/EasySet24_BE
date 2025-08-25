@@ -1,40 +1,43 @@
+# Hotel Booking Backend
 
-//Cấu trúc file và vai trò của từng file trong project
-```.
-├── node_modules/                    # Thư viện cài từ npm (tự động tạo)
+## 📂 Project Structure
+```plaintext
+.
+├── node_modules/                    # Libraries installed from npm (auto-generated)
 │
-├── src/                             # Thư mục chính chứa mã nguồn backend
-│   ├── config/                      # Cấu hình hệ thống (DB, third-party...)
-│   │   └── db.js                    # Kết nối PostgreSQL dùng Pool + biến môi trường
+├── src/                             # Main folder containing backend source code
+│   ├── config/                      # System configurations (DB, third-party...)
+│   │   └── db.js                    # PostgreSQL connection using Pool + env vars
 │
-│   ├── controllers/                 # Xử lý logic cho các request (business logic)
-│   │   └── user.controller.js       # Controller cho các API user: login, register,...
+│   ├── controllers/                 # Handle request logic (business logic)
+│   │   └── user.controller.js       # Controller for user APIs: login, register,...
 │
-│   ├── middlewares/                 # Các hàm trung gian chạy trước khi tới controller
-│   │   ├── auth.js                  # Xác thực người dùng qua JWT
-│   │   ├── errorHandle.js           # Bắt và xử lý lỗi chung
-│   │   ├── logger.js                # Ghi log request (nếu có)
-│   │   ├── role.js                  # Middleware kiểm tra quyền (admin, user...)
-│   │   └── validate.js              # Kiểm tra dữ liệu đầu vào (body, params...)
+│   ├── middlewares/                 # Middlewares executed before reaching controller
+│   │   ├── auth.js                  # Authenticate users via JWT
+│   │   ├── errorHandle.js           # Catch and handle global errors
+│   │   ├── logger.js                # Log requests (if implemented)
+│   │   ├── role.js                  # Role-based access control (admin, user...)
+│   │   └── validate.js              # Validate request input (body, params...)
 │
-│   ├── models/                      # Định nghĩa model tương ứng với bảng DB
-│   │   └── user.model.js            # Model đại diện cho bảng `users`
+│   ├── models/                      # Define models mapping to database tables
+│   │   └── user.model.js            # Model representing `users` table
 │
-│   ├── routes/                      # Định nghĩa endpoint và mapping đến controller
-│   │   └── user.routes.js           # Route cho user: POST /login, GET /profile,...
+│   ├── routes/                      # Define endpoints and map to controllers
+│   │   └── user.routes.js           # User routes: POST /login, GET /profile,...
 │
-│   ├── utils/                       # Hàm tiện ích dùng chung trong toàn project
-│   │   ├── hash.js                  # Mã hóa và so sánh password với bcrypt
-│   │   ├── jwt.js                   # Tạo và kiểm tra JWT token
-│   │   └── app.js                   # Tạo đối tượng Express app, gắn middleware, routes
+│   ├── utils/                       # Utility functions reused across project
+│   │   ├── hash.js                  # Password hashing and comparison with bcrypt
+│   │   ├── jwt.js                   # JWT creation and verification
+│   │   └── app.js                   # Create Express app, attach middlewares & routes
 │
-├── .env                             # Lưu biến môi trường như DB, PORT, JWT_SECRET
-├── .env.example                     # Tài liệu các biến môi trường cho lập trình viên khác tham khảo như DB, PORT, JWT_SECRET
-├── .gitignore                       # Bỏ qua file/thư mục không đẩy lên Git (node_modules, .env,...)
-├── package.json                     # Thông tin project + dependencies + scripts
-├── package-lock.json                # Ghi chính xác phiên bản package được cài
-├── README.md                        # Tài liệu mô tả project: cấu trúc, cách chạy,...
-└── server.js                        # Entry point khởi động server (import từ app.js)
+├── .env                             # Environment variables (DB, PORT, JWT_SECRET...)
+├── .env.example                     # Example env file for developers to reference
+├── .gitignore                       # Files/folders ignored by Git (node_modules, .env,...)
+├── package.json                     # Project info + dependencies + scripts
+├── package-lock.json                # Lock exact versions of installed packages
+├── README.md                        # Project documentation
+└── server.js                        # Entry point to start server (import from app.js)
+
 ```
 //
 
@@ -42,6 +45,7 @@
 - Express  
 - PostgreSQL  
 - JWT (Authentication)  
+- ORM 
 - dotenv  
 
 // Database Setup & Migration
