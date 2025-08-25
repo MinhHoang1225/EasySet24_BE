@@ -245,7 +245,7 @@ const getRateModel = async (month, year, limit, offset) => {
 
       SUM(
         (rt.price + rl.price)
-        * GREATEST(1, (bd.check_out_date - bd.check_in_date))
+        * GREATEST(0, EXTRACT(DAY FROM (bd.check_out_date - bd.check_in_date)))
         * (1 - COALESCE(d.discount_rate, 0))
       ) AS total_revenue
       
